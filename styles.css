@@ -1,37 +1,80 @@
 @import url("https://raw.githubusercontent.com/webersimone146-coder/baum-des-gehoertwerdens/9105c71738be8d4e8040884541f633117d96958d/styles.css");
 
-/* Unsichtbare, aber tatsächlich anklickbare Bereiche auf der Baumgrafik. */
+/* Unsichtbare, anklickbare Bereiche exakt über den Räumen der Baumgrafik. */
 .baumrahmen {
   position: relative;
 }
 
 .baumrahmen > .baumbild {
+  display: block;
   position: relative;
   z-index: 0;
+  width: 100%;
+  height: auto;
 }
 
 .baumrahmen > a.heisspunkt:not(.wurzelstein) {
+  position: absolute !important;
   z-index: 2;
-  display: flex;
-  pointer-events: auto;
-  cursor: pointer;
+  display: block;
+  padding: 0 !important;
+  color: transparent !important;
   background: transparent !important;
-  border-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   text-decoration: none;
+  cursor: pointer;
+  transform: none !important;
+}
+
+/* Das Feuer */
+.baumrahmen > a.heisspunkt.feuer {
+  left: 39% !important;
+  top: 7% !important;
+  width: 22% !important;
+  height: 8% !important;
+}
+
+/* Archiv der Wege */
+.baumrahmen > a.heisspunkt.archiv {
+  left: 70% !important;
+  top: 15% !important;
+  width: 24% !important;
+  height: 8% !important;
+}
+
+/* Der stille Kreis */
+.baumrahmen > a.heisspunkt.kreis {
+  left: 13% !important;
+  top: 35% !important;
+  width: 29% !important;
+  height: 8% !important;
+}
+
+/* Die Schattenbank */
+.baumrahmen > a.heisspunkt.schattenbank {
+  left: 69% !important;
+  top: 37% !important;
+  width: 25% !important;
+  height: 8% !important;
+}
+
+/* Der geschützte Raum */
+.baumrahmen > a.heisspunkt.geschuetzter-raum {
+  left: 37% !important;
+  top: 47% !important;
+  width: 27% !important;
+  height: 8% !important;
 }
 
 .baumrahmen > a.heisspunkt:not(.wurzelstein)::before,
 .baumrahmen > a.heisspunkt:not(.wurzelstein)::after,
 .baumrahmen > a.heisspunkt:not(.wurzelstein) > span {
   background: transparent !important;
-  border-color: transparent !important;
+  border: 0 !important;
   box-shadow: none !important;
-}
-
-.baumrahmen > a.heisspunkt:not(.wurzelstein):hover {
-  transform: none !important;
 }
 
 .baumrahmen > a.heisspunkt:not(.wurzelstein):focus-visible {
