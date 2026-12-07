@@ -1,22 +1,24 @@
-:root{color-scheme:light;--dunkel:#38271d;--braun:#694329;--gold:#d9a85d;--creme:#fff6e8;--papier:#f6ead7;--gruen:#354332;--schatten:0 12px 36px #27170e25}*{box-sizing:border-box}html{scroll-behavi[...]
+@import url("https://raw.githubusercontent.com/webersimone146-coder/baum-des-gehoertwerdens/9105c71738be8d4e8040884541f633117d96958d/styles.css");
 
-/* Raum-Links auf der Baumgrafik bleiben unsichtbare, klickbare Flächen. */
+/* Raum-Links bleiben klickbar, ohne die Baumgrafik mit Feldern zu verdecken. */
 .heisspunkt:not(.wurzelstein),
 .heisspunkt:not(.wurzelstein)::before,
-.heisspunkt:not(.wurzelstein)::after {
+.heisspunkt:not(.wurzelstein)::after,
+.heisspunkt:not(.wurzelstein) > span,
+.heisspunkt:not(.wurzelstein):hover,
+.heisspunkt:not(.wurzelstein):hover > span,
+.heisspunkt:not(.wurzelstein):focus-visible {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
-.heisspunkt:not(.wurzelstein) > span {
-  background: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
+.heisspunkt:not(.wurzelstein):hover {
+  transform: none !important;
 }
 
 .heisspunkt:not(.wurzelstein):focus-visible {
-  outline: 3px solid #79542d;
+  outline: 3px solid #79542d !important;
   outline-offset: 3px;
 }
