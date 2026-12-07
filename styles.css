@@ -1,24 +1,40 @@
 @import url("https://raw.githubusercontent.com/webersimone146-coder/baum-des-gehoertwerdens/9105c71738be8d4e8040884541f633117d96958d/styles.css");
 
-/* Raum-Links bleiben klickbar, ohne die Baumgrafik mit Feldern zu verdecken. */
-.heisspunkt:not(.wurzelstein),
-.heisspunkt:not(.wurzelstein)::before,
-.heisspunkt:not(.wurzelstein)::after,
-.heisspunkt:not(.wurzelstein) > span,
-.heisspunkt:not(.wurzelstein):hover,
-.heisspunkt:not(.wurzelstein):hover > span,
-.heisspunkt:not(.wurzelstein):focus-visible {
+/* Unsichtbare, aber tatsächlich anklickbare Bereiche auf der Baumgrafik. */
+.baumrahmen {
+  position: relative;
+}
+
+.baumrahmen > .baumbild {
+  position: relative;
+  z-index: 0;
+}
+
+.baumrahmen > a.heisspunkt:not(.wurzelstein) {
+  z-index: 2;
+  display: flex;
+  pointer-events: auto;
+  cursor: pointer;
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
+  text-decoration: none;
 }
 
-.heisspunkt:not(.wurzelstein):hover {
+.baumrahmen > a.heisspunkt:not(.wurzelstein)::before,
+.baumrahmen > a.heisspunkt:not(.wurzelstein)::after,
+.baumrahmen > a.heisspunkt:not(.wurzelstein) > span {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.baumrahmen > a.heisspunkt:not(.wurzelstein):hover {
   transform: none !important;
 }
 
-.heisspunkt:not(.wurzelstein):focus-visible {
+.baumrahmen > a.heisspunkt:not(.wurzelstein):focus-visible {
   outline: 3px solid #79542d !important;
   outline-offset: 3px;
 }
